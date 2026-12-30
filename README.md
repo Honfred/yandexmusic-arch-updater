@@ -4,6 +4,12 @@
 
 Обычный клиент скачивает `.deb` и пытается установить его через `dpkg`. На Arch этого не требуется: адаптер собирает нативный пакет и передаёт его `pacman`, не меняя привычную кнопку «Обновить».
 
+## Требования
+
+- Arch Linux / CachyOS (x86_64).
+- Python **3.12 или новее** (проверено на Python 3.14.10).
+- PyYAML (`python-yaml`), системные зависимости из команды ниже и графический агент PolicyKit.
+
 ## Установка
 
 На Arch установите зависимости (перед этим рекомендуется обычное полное обновление системы):
@@ -70,5 +76,7 @@ python -m unittest discover -s tests -v
 ## English
 
 An unofficial Arch Linux/CachyOS adapter for the **official Linux Yandex Music client**. It uses the official HTTPS release feed, verifies the DEB SHA-512, builds a native pacman package and integrates with the app's standard Update button.
+
+Requires Python **3.12 or newer** (tested on Python 3.14.10), PyYAML (`python-yaml`) and the system packages listed above.
 
 Install the dependencies listed above, close Yandex Music (including the tray), then run `python adapter.py install` as a regular user. Subsequent in-app updates require a running PolicyKit authentication agent and administrator confirmation. The UI can pause while packaging. No vendor binaries are distributed here. The original implementation was tested on CachyOS with 5.132.0 → 5.133.2. The public implementation has a verified local package build; a clean-system install and future releases remain untested.
