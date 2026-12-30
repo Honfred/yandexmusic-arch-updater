@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.deb
+*.pkg.tar*
+*.asar
+*.tar.xz
+*.tar.gz
+*.tar.zst
+build/
+dist/
