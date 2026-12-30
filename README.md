@@ -15,7 +15,7 @@ sudo pacman -S --needed base-devel python python-yaml polkit alsa-lib gtk3 libno
 Скачайте или клонируйте этот репозиторий, перейдите в него. Полностью закройте Яндекс Музыку, включая трей. Запустите **от обычного пользователя**:
 
 ```bash
-./adapter.py install
+python adapter.py install
 ```
 
 Скрипт скачает текущий официальный deb, проверит SHA-512 из официального HTTPS-манифеста, соберёт пакет `yandexmusic` и запросит пароль для установки через pacman. Если уже установлен пакет с таким именем, он будет обновлён. Если установлен другой пакет (например, `yandex-music` из AUR), сначала проверьте его и устраните конфликт вручную. Не удаляйте пользовательский профиль.
@@ -33,7 +33,7 @@ sudo pacman -S --needed base-devel python python-yaml polkit alsa-lib gtk3 libno
 
 ```bash
 mkdir -p ~/packages
-./adapter.py build --output ~/packages
+python adapter.py build --output ~/packages
 ```
 
 Это не устанавливает пакет и не запрашивает root. Пакет находится в указанной папке. Можно проверить через `pacman -Qip` и установить вручную.
@@ -71,4 +71,4 @@ python -m unittest discover -s tests -v
 
 An unofficial Arch Linux/CachyOS adapter for the **official Linux Yandex Music client**. It uses the official HTTPS release feed, verifies the DEB SHA-512, builds a native pacman package and integrates with the app's standard Update button.
 
-Install the dependencies listed above, close Yandex Music (including the tray), then run `./adapter.py install` as a regular user. Subsequent in-app updates require a running PolicyKit authentication agent and administrator confirmation. The UI can pause while packaging. No vendor binaries are distributed here. The original implementation was tested on CachyOS with 5.132.0 → 5.133.2. The public implementation has a verified local package build; a clean-system install and future releases remain untested.
+Install the dependencies listed above, close Yandex Music (including the tray), then run `python adapter.py install` as a regular user. Subsequent in-app updates require a running PolicyKit authentication agent and administrator confirmation. The UI can pause while packaging. No vendor binaries are distributed here. The original implementation was tested on CachyOS with 5.132.0 → 5.133.2. The public implementation has a verified local package build; a clean-system install and future releases remain untested.
